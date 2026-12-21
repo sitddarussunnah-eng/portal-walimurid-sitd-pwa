@@ -1,0 +1,23 @@
+{
+  "name": "Portal WaliMurid SITD",
+  "short_name": "WaliMurid SITD",
+  "description": "Portal informasi tagihan, saldo jajan, dan laporan pembayaran SITD Darussunnah",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdf7f5",
+  "theme_color": "#800000",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
