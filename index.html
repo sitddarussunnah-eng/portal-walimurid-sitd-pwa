@@ -1,63 +1,36 @@
-const GAS_EXEC_URL = "https://script.google.com/macros/s/AKfycbw9wnPiF1567DNt3ZsLq3UkI2szjw-ocl56eHgb9ReasOdgfQ3baIKlQcsqS-OetHTrkg/exec";
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Portal WaliMurid SITD</title>
 
-if (typeof google === "undefined" || !google.script || !google.script.run) {
-  function callGasJsonp(action, paramsObj, onSuccess, onFailure) {
-    const cbName = "gas_cb_" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
-    const script = document.createElement("script");
-    const qs = new URLSearchParams({ action, callback: cbName });
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#800000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <!-- Tailwind, Font Awesome, Google Font, style -->
+</head>
+<body>
+  <!-- Semua section & modal dari Index.html Apps Script -->
 
-    Object.entries(paramsObj || {}).forEach(([k, v]) => {
-      qs.set(k, typeof v === "object" ? JSON.stringify(v) : String(v ?? ""));
-    });
+  <script>
+    const GAS_EXEC_URL = "https://script.google.com/macros/s/AKfycbw9wnPiF1567DNt3ZsLq3UkI2szjw-ocl56eHgb9ReasOdgfQ3baIKlQcsqS-OetHTrkg/exec";
 
-    const cleanup = () => {
-      delete window[cbName];
-      script.remove();
-    };
-
-    window[cbName] = (res) => {
-      cleanup();
-      if (onSuccess) onSuccess(res);
-    };
-
-    script.onerror = () => {
-      cleanup();
-      if (onFailure) onFailure(new Error("Gagal memuat API Apps Script"));
-    };
-
-    script.src = `${GAS_EXEC_URL}?${qs.toString()}`;
-    document.body.appendChild(script);
-  }
-
-  window.google = {
-    script: {
-      run: new Proxy({}, {
-        get(_, methodName) {
-          let successCb = null;
-          let failureCb = null;
-          const builder = {
-            withSuccessHandler(fn) { successCb = fn; return builder; },
-            withFailureHandler(fn) { failureCb = fn; return builder; }
-          };
-          return new Proxy(builder, {
-            get(target, prop) {
-              if (prop in target) return target[prop];
-              return (...args) => {
-                const mapArgs = {
-                  getStudentBill: () => ({ nis: args[0], password: args[1] }),
-                  getKantinHistory: () => ({ nis: args[0] }),
-                  getPembayaranHistory: () => ({ nis: args[0] }),
-                  adminLogin: () => ({ adminId: args[0], pin: args[1] }),
-                  getAllSantriBills: () => ({ adminToken: args[0] }),
-                  simpanLaporanPembayaran: () => ({ payload: args[0] })
-                };
-                const params = mapArgs[prop] ? mapArgs[prop]() : {};
-                callGasJsonp(prop, params, successCb, failureCb);
-              };
-            }
-          });
-        }
-      })
+    if (typeof google === "undefined" || !google.script || !google.script.run) {
+      // ... adapter callGasJsonp & window.google.script.run ...
     }
-  };
-}
+
+    // ... seluruh kode JS aplikasi ...
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+          console.error("SW gagal:", err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
