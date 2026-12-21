@@ -1,15 +1,22 @@
-const CACHE_NAME = "sitd-pwa-v1";
+const CACHE_NAME = "sitd-pwa-v2";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.webmanifest",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./manifest.webmanifest"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await cache.addAll(STATIC_ASSETS);
+      // Cache ikon secara opsional agar tidak menggagalkan install jika belum ada
+      for (const iconPath of ["./icons/icon-192.png", "./icons/icon-512.png"]) {
+        try {
+          const res = await fetch(iconPath);
+          if (res.ok) await cache.put(iconPath, res);
+        } catch (_) {}
+      }
+    })
   );
   self.skipWaiting();
 });
