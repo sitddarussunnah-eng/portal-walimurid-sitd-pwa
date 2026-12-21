@@ -2,33 +2,30 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portal WaliMurid SITD</title>
-
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="theme-color" content="#800000">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <!-- Tailwind, Font Awesome, Google Font, style -->
+  <style>
+    html, body, iframe {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
 </head>
 <body>
-  <!-- Semua section & modal dari Index.html Apps Script -->
-
+  <iframe
+    src="https://script.google.com/macros/s/AKfycbw9wnPiF1567DNt3ZsLq3UkI2szjw-ocl56eHgb9ReasOdgfQ3baIKlQcsqS-OetHTrkg/exec"
+    allow="clipboard-write"
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
   <script>
-    const GAS_EXEC_URL = "https://script.google.com/macros/s/AKfycbw9wnPiF1567DNt3ZsLq3UkI2szjw-ocl56eHgb9ReasOdgfQ3baIKlQcsqS-OetHTrkg/exec";
-
-    if (typeof google === "undefined" || !google.script || !google.script.run) {
-      // ... adapter callGasJsonp & window.google.script.run ...
-    }
-
-    // ... seluruh kode JS aplikasi ...
-
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch((err) => {
-          console.error("SW gagal:", err);
-        });
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
   </script>
