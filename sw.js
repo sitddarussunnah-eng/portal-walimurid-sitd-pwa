@@ -1,4 +1,4 @@
-const CACHE_NAME = "sitd-pwa-v2";
+const CACHE_NAME = "sitd-pwa-v3";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -10,7 +10,7 @@ self.addEventListener("install", (event) => {
     caches.open(CACHE_NAME).then(async (cache) => {
       await cache.addAll(STATIC_ASSETS);
       // Cache ikon secara opsional agar tidak menggagalkan install jika belum ada
-      for (const iconPath of ["./icons/icon-192.png", "./icons/icon-512.png"]) {
+      for (const iconPath of ["./Portal.png", "./Portal.png"]) {
         try {
           const res = await fetch(iconPath);
           if (res.ok) await cache.put(iconPath, res);
