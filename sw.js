@@ -1,19 +1,18 @@
-const CACHE_NAME = "sitd-pwa-v3";
+const CACHE_NAME = "sitd-pwa-v4";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.webmanifest"
+  "./manifest.webmanifest",
+  "./Portal.png"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      await cache.addAll(STATIC_ASSETS);
-      // Cache ikon secara opsional agar tidak menggagalkan install jika belum ada
-      for (const iconPath of ["./Portal.png", "./Portal.png"]) {
+      for (const asset of STATIC_ASSETS) {
         try {
-          const res = await fetch(iconPath);
-          if (res.ok) await cache.put(iconPath, res);
+          const res = await fetch(asset, { cache: "no-store" });
+          if (res.ok) await cache.put(asset, res);
         } catch (_) {}
       }
     })
@@ -35,7 +34,6 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
-  // Jangan cache request ke Google Apps Script / API
   if (url.hostname.includes("script.google.com") || url.hostname.includes("googleusercontent.com")) {
     return;
   }
