@@ -10,13 +10,13 @@
   "theme_color": "#800000",
   "icons": [
     {
-      "src": "https://lh3.googleusercontent.com/d/1Onx60MajA6jG8tmyJizJdSqaQ8hCeAx9",
+      "src": "./Portal.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://lh3.googleusercontent.com/d/1Onx60MajA6jG8tmyJizJdSqaQ8hCeAx9",
+      "src": "./Portal.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
